@@ -23,6 +23,7 @@ def machine(plato_text, config, **kwargs):
     # Load an appropriate library and query the API.
     provider = config.provider
     api_key  = config.provider_api_key
+    model    = config.model
     
     if provider == 'OpenAI':
         # Transform plato_text to MUJ format
@@ -30,6 +31,8 @@ def machine(plato_text, config, **kwargs):
                                      machine_name=name)
         # Call OpenAI API
         environ['OPENAI_API_KEY'] = api_key
+        environ['OPENAI_DEFAULT_MODEL'] = model
+
         try:
             from .providers import openai
         except ImportError:
@@ -72,6 +75,8 @@ def machine(plato_text, config, **kwargs):
                                      machine_name=name)
         # Call Chinf API
         environ['CHINF_API_KEY'] = api_key
+        environ['CHINF_DEFAULT_MODEL'] = model
+
         try:
             from .providers import chinf
 
@@ -156,6 +161,7 @@ def machine(plato_text, config, **kwargs):
                                      machine_name=name)
         # Call OpenAI API via opehaina
         environ['XAI_API_KEY'] = api_key
+        environ['XAI_DEFAULT_MODEL'] = model
         try:
             from .providers import strangelove
         except ImportError:
@@ -240,13 +246,14 @@ def machine(plato_text, config, **kwargs):
                                      machine_name=name)
         # Call OpenAI API via opehaina
         environ['FIREWORKS_API_KEY'] = api_key
+        environ['FIREWORKS_DEFAULT_MODEL'] = model
         try:
-            from .providers import illuminati
+            from .providers import fireworks
         except ImportError:
             print("illuminati module is missing.", file=sys.stderr)
             sys.exit(1)
 
-        thoughts, text = illuminati.respond(
+        thoughts, text = fireworks.respond(
             messages=messages,
             instructions=system_prompt,
             **kwargs

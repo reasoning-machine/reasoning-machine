@@ -84,40 +84,14 @@ def run():
             else:
                 config.provider = 'DepSek'
                 os.environ['DEPSEK_API_KEY'] = args.provider_api_key
-        elif args.provider_api_key.startswith('AIzaSy'):
-            config.provider = 'Gemini'
-            os.environ['GEMINI_API_KEY'] = args.provider_api_key
-        elif args.provider_api_key.startswith('gsk_'):
-            config.provider = 'Groq'
-            os.environ['GROQ_API_KEY'] = args.provider_api_key
-        elif args.provider_api_key.startswith('xai-'):
-            config.provider = 'XAI'
-            os.environ['XAI_API_KEY'] = args.provider_api_key
         elif args.provider_api_key.startswith('ci_live_'):
             config.provider = 'Chinf'
             os.environ['CHINF_API_KEY'] = args.provider_api_key
-        elif args.provider_api_key.startswith('LLM'):
-            config.provider = 'MetAI'
-            os.environ['METAI_API_KEY'] = args.provider_api_key
-        elif args.provider_api_key.startswith('tml-'):
-            config.provider = 'Tinker'
-            os.environ['TINKER_API_KEY'] = args.provider_api_key
-        elif args.provider_api_key == 'no_provider_key':
-            sys.stderr.write(f'No provider key!\n')
-            sys.stderr.flush()
-            sys.exit(1)
+        elif args.provider_api_key.startswith('xai-'):
+            config.provider = 'XAI'
+            os.environ['XAI_API_KEY'] = args.provider_api_key
         else:
-            if config.provider == '':
-                raise ValueError(f"Unrecognized API key prefix and no provider specified.")
-            else:
-                if config.provider == 'Baseten':
-                    os.environ['BASETEN_API_KEY'] = args.provider_api_key
-                elif config.provider == 'Fireworks':
-                    os.environ['FIREWORKS_API_KEY'] = args.provider_api_key
-                elif config.provider == 'Lightning':
-                    os.environ['LIGHTNING_API_KEY'] = args.provider_api_key
-                else:
-                    raise ValueError(f"Unsupported provider specified.")
+            raise ValueError(f"Unsupported provider specified.")
                 
         config.provider_api_key = args.provider_api_key
         
